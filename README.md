@@ -28,6 +28,13 @@ Website Ikanmas adalah Website yang berisi informasi mengenai organisasi Ikanmas
 -   Tailwind CSS
 -   React Js
 
+## Updating the database
+- change the migration file
+- change the model in /app/model
+- php artisan migrate:fresh (ini akan menghapus data)
+- change controller in /app/Http/Controllers
+- change CRUD frontend
+
 ## Page and Section
 
 -   [ ] Hero Section
@@ -86,24 +93,24 @@ Pengurus tahun 2025
 
 ### Week 2
 
--   [ ] Setup GIT
--   [x] Create Timeline Section
+-   [x] Setup GIT
+-   [ ] Pohon Anggota Section (Fe and Be)(desktop and mobile)
+-   [ ] Admin Dashboard CRUD Pohon Anggota (desktop and mobile)
 
 ### Week 3
 
 -   [ ] Get Theme Color
--   [ ] Event Timeline (Fe and Be) (desktop and mobile)
--   [ ] Admin Dashboard CRUD Timeline (desktop and mobile)
 -   [ ] Hero Section Design (light and dark) (desktop and mobile)
--   [ ] Event Timeline Design (light and dark) (desktop and mobile)
 -   [ ] Hero Section Fe (desktop and mobile)
 
 ### Week 4
 
 -   [ ] Hosting (fe and be)
 -   [ ] Design Pohon Anggota (light and dark) (desktop and mobile)
--   [ ] Pohon Anggota Section (Fe and Be)(desktop and mobile)
--   [ ] Admin Dashboard CRUD Pohon Anggota (desktop and mobile)
+-   [ ] Event Timeline Design (light and dark) (desktop and mobile)
+-   [ ] Event Timeline (Fe and Be) (desktop and mobile)
+-   [ ] Admin Dashboard CRUD Timeline (desktop and mobile)
+
 
 ### Week 5
 

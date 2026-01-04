@@ -39,6 +39,7 @@ class ListPengurusController extends Controller
             'divisi' => 'required|string|max:255',
             'nama' => 'required|string|max:255',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'perkenalan' => 'required|string',
         ]);
 
         if ($request->hasFile('foto')) {

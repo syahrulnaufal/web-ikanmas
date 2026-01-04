@@ -39,6 +39,36 @@ export default function Create({ auth }) {
                                 {errors.title && <div className="text-red-500 mt-2">{errors.title}</div>}
                             </div>
 
+                            {/* Import Word */}
+                            <div className="mb-4 p-4 border border-dashed border-gray-300 rounded-lg bg-gray-50">
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Import dari Word (.docx)</label>
+                                <input
+                                    type="file"
+                                    accept=".docx"
+                                    onChange={(e) => {
+                                        const file = e.target.files[0];
+                                        if (!file) return;
+
+                                        const formData = new FormData();
+                                        formData.append('file', file);
+
+                                        axios.post(route('admin.posts.import-docx'), formData, {
+                                            headers: { 'Content-Type': 'multipart/form-data' }
+                                        })
+                                        .then(response => {
+                                            setData('content', response.data.content);
+                                            alert('Konten berhasil diimport!');
+                                        })
+                                        .catch(error => {
+                                            console.error(error);
+                                            alert('Gagal mengimport file: ' + (error.response?.data?.message || error.message));
+                                        });
+                                    }}
+                                    className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                />
+                                <p className="text-xs text-gray-500 mt-1">Upload file .docx untuk mengisi konten otomatis.</p>
+                            </div>
+
                             {/* Input Content */}
                             <div className="mb-4">
                                 <label htmlFor="content" className="block text-sm font-medium text-gray-700">Konten</label>

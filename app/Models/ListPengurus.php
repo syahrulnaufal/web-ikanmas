@@ -16,5 +16,6 @@ class ListPengurus extends Model
         'divisi',
         'nama',
         'foto',
+        'perkenalan',
     ];
 }

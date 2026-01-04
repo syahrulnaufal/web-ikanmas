@@ -16,6 +16,8 @@ return new class extends Migration
             $table->integer('tahun');
             $table->string('divisi');
             $table->string('nama');
+            $table->string('foto')->nullable();
+            $table->string('perkenalan');
             $table->timestamps();
         });
     }

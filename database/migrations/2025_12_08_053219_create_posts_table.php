@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Siapa yang menulis post
             $table->string('title');
             $table->string('slug')->unique(); // Untuk URL yang rapi
-            $table->text('content');
+            $table->longtext('content');
             $table->timestamps();
         });
     }

@@ -7,6 +7,7 @@ use Inertia\Inertia;
 
 Route::get('/', function () {
     $listPengurus = App\Models\ListPengurus::orderBy('divisi')->get();
+
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
@@ -14,11 +15,16 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
         'listPengurus' => $listPengurus,
     ]);
-});
+})->name('Welcome');
 
 Route::get('/sebuah-page', function () {
     return Inertia::render('SebuahPage');
+
 })->name('sebuah-page');
+
+// Public Blog Routes
+Route::get('/blog', [App\Http\Controllers\PostController::class, 'blogIndex'])->name('blog.index');
+Route::get('/blog/{slug}', [App\Http\Controllers\PostController::class, 'blogShow'])->name('blog.show');
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
@@ -38,6 +44,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::resource('admin/list-pengurus', App\Http\Controllers\ListPengurusController::class)
         ->names('admin.list-pengurus');
+
+    Route::post('admin/posts/import-docx', [App\Http\Controllers\PostController::class, 'importDocx'])->name('admin.posts.import-docx');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

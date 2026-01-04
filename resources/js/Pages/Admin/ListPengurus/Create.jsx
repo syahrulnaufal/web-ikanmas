@@ -11,6 +11,7 @@ export default function Create({ auth }) {
         divisi: '',
         nama: '',
         foto: null,
+        perkenalan: '',
     });
 
     const submit = (e) => {
@@ -87,6 +88,19 @@ export default function Create({ auth }) {
                                     accept="image/*"
                                 />
                                 <InputError message={errors.foto} className="mt-2" />
+                            </div>
+
+                            <div className="mt-4">
+                                <InputLabel htmlFor="perkenalan" value="Perkenalan Singkat" />
+                                <textarea
+                                    id="perkenalan"
+                                    name="perkenalan"
+                                    value={data.perkenalan}
+                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    onChange={(e) => setData('perkenalan', e.target.value)}
+                                    rows="3"
+                                ></textarea>
+                                <InputError message={errors.perkenalan} className="mt-2" />
                             </div>
 
                             <div className="flex items-center justify-end mt-4">

@@ -16,8 +16,8 @@ export default function PohonAnggotaSection({ listPengurus }) {
 
     return (
         <>
-            <h1 className='sm:text-2xl text-xl font-bold text-center dark:text-white text-black'>Pengurus Ikanmas</h1>
-            
+            <h1 className='sm:text-2xl text-xl font-bold text-center dark:text-mytext-dark text-mytext'>Pengurus Ikanmas</h1>
+
             <div className="flex justify-center gap-2 mt-4 mb-6 flex-wrap">
                 {listPengurus && [...new Set(listPengurus.map(item => item.tahun))]
                     .sort((a, b) => b - a)
@@ -27,8 +27,8 @@ export default function PohonAnggotaSection({ listPengurus }) {
                         onClick={() => setYear(itemYear)}
                         className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                             year === itemYear
-                                ? 'bg-teal-500 text-white shadow-lg shadow-teal-500/30 scale-105'
-                                : 'bg-white dark:bg-zinc-800 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-zinc-700'
+                                ? 'bg-teal-500 text-mytext shadow-lg shadow-teal-500/30 scale-105'
+                                : 'bg-mybg dark:bg-zinc-800 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-zinc-700'
                         }`}
                     >
                         {itemYear}

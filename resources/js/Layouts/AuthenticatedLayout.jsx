@@ -12,24 +12,45 @@ export default function AuthenticatedLayout({ header, children }) {
         useState(false);
 
     return (
-        <div className="min-h-screen bg-gray-100">
-            <nav className="border-b border-gray-100 bg-white">
+        <div className="min-h-screen bg-mybg dark:bg-mybg-dark">
+            <nav className="border-b border-gray-100 dark:border-slate-900 bg-mybg dark:bg-mybg-dark">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-16 justify-between">
                         <div className="flex">
                             <div className="flex shrink-0 items-center">
                                 <Link href="/">
-                                    <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800" />
+                                    <div className='flex gap-2 items-center'>
+                                        <img src="/images/logo-ikanmas.png" alt="IkanMas" className="h-12 w-auto" />
+                                        <h1 className="text-2xl font-bold font-anton text-mytext dark:text-mytext-dark tracking-wider">Ikanmas</h1>
+                                        {/* <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800" /> */}
+                                    </div>
                                 </Link>
                             </div>
 
                             <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink
-                                    href={route('dashboard')}
-                                    active={route().current('dashboard')}
+                                    href={route('Welcome')}
+                                    active={route().current('Welcome')}
+                                    className='text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                                >
+                                    Beranda
+                                </NavLink>
+                                <NavLink
+                                    href={user.role === 'admin' ? route('admin.dashboard') : route('dashboard')}
+                                    active={route().current(user.role === 'admin' ? 'admin.dashboard' : 'dashboard')}
+                                    className='text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
                                 >
                                     Dashboard
                                 </NavLink>
+                                {user.role === 'admin' && (
+                                    <NavLink
+                                        href={route('admin.posts.index')}
+                                        active={route().current('admin.posts.index')}
+                                        className='text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                                    >
+                                        Posts
+                                    </NavLink>
+                                )}
                             </div>
                         </div>
 
@@ -40,7 +61,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                         <span className="inline-flex rounded-md">
                                             <button
                                                 type="button"
-                                                className="inline-flex items-center rounded-md border border-transparent bg-white px-3 py-2 text-sm font-medium leading-4 text-gray-500 transition duration-150 ease-in-out hover:text-gray-700 focus:outline-none"
+                                                className="inline-flex items-center rounded-md border border-transparent bg-mybg dark:bg-mybg-dark px-3 py-2 text-sm font-medium leading-4 text-gray-500 transition duration-150 ease-in-out hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none"
                                             >
                                                 {user.name}
 
@@ -129,8 +150,14 @@ export default function AuthenticatedLayout({ header, children }) {
                 >
                     <div className="space-y-1 pb-3 pt-2">
                         <ResponsiveNavLink
-                            href={route('dashboard')}
-                            active={route().current('dashboard')}
+                            href={route('Welcome')}
+                            active={route().current('Welcome')}
+                        >
+                            Beranda
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            href={ user.role === 'admin' ? route('admin.dashboard') : route('dashboard')}
+                            active={route().current(user.role === 'admin' ? 'admin.dashboard' : 'dashboard')}
                         >
                             Dashboard
                         </ResponsiveNavLink>
@@ -163,8 +190,8 @@ export default function AuthenticatedLayout({ header, children }) {
             </nav>
 
             {header && (
-                <header className="bg-white shadow">
-                    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                <header className="bg-mybg-2 dark:bg-mybg-2-dark shadow">
+                    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 ">
                         {header}
                     </div>
                 </header>
